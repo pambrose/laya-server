@@ -37,7 +37,7 @@ def agent():
     return FakeAgent()
 
 
-# Shaped like laya 0.4.1's output (agent.py:1474-1483, 1622-1653), including
+# Shaped like laya 0.4.1's output (agent.py:1523-1532, 1671-1702), including
 # the keys Jev does not have, so a test sees them leak if translation regresses.
 LAYA_NOUL_ANSWER = {
     "type": "noul",

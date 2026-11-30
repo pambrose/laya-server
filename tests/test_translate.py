@@ -74,7 +74,7 @@ class TestResponse:
 
 
 class TestLaya04Additions:
-    """Keys laya 0.4 added to its output (agent.py:1435-1483, 1622-1647)."""
+    """Keys laya 0.4 added to its output (agent.py:1484-1532, 1671-1696)."""
 
     def test_answer_confidence_is_stripped(self):
         laya = {
@@ -108,7 +108,7 @@ class TestLaya04Additions:
 
 
 class TestScoreLegend:
-    """laya 0.4 renders every score level to text (agent.py:1462-1468)."""
+    """laya 0.4 renders every score level to text (agent.py:1511-1517)."""
 
     @staticmethod
     def _translate(criteria, laya_legend):

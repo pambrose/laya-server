@@ -103,7 +103,7 @@ class Engine:
 
         The device is read from a loaded agent rather than from settings,
         because Laya downgrades an unavailable cuda/mps to cpu with only a
-        RuntimeWarning on stderr (agent.py:701-727). Reporting the configured
+        RuntimeWarning on stderr (agent.py:750-776). Reporting the configured
         value would hide that.
         """
         # Sorted, and read without Router.load(): load() calls _touch(), which
@@ -117,7 +117,7 @@ class Engine:
         # Per checkpoint: Agent.device is per agent, so one checkpoint can be
         # on cpu while another is still on cuda. An OOM fallback during a
         # request is now scoped to it and restored afterwards
-        # (agent.py:1333-1381); only a failed restore sticks (agent.py:1035-1040).
+        # (agent.py:1382-1430); only a failed restore sticks (agent.py:1084-1089).
         # Reporting a single agent's device would hide exactly the downgrade
         # this is here to show.
         devices = {
@@ -186,8 +186,8 @@ class Engine:
                     raw = await self._run_inference(agent, state, questions)
                 except (ValueError, KeyError, AttributeError, TypeError) as exc:
                     # Laya has no exception types of its own: input it refuses
-                    # arrives as ValueError or TypeError (agent.py:1045-1184,
-                    # 1543-1555), and validation should have caught it first.
+                    # arrives as ValueError or TypeError (agent.py:1094-1233,
+                    # 1592-1604), and validation should have caught it first.
                     # This is the backstop for whatever it has not learned
                     # about yet. The request caused it, so report 422 rather
                     # than letting a caller trigger a 500. RuntimeError is left
