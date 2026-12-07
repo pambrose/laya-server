@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Upgraded laya from 0.4.7 to 0.5.2, and raised the minimum from `laya>=0.4.1` to
+- Upgraded laya from 0.4.7 to 0.5.7, and raised the minimum from `laya>=0.4.1` to
   `laya>=0.4.25`, the first release with the `vega` argument the server now passes (below).
   Answers are unchanged: `presets.py` is identical across these releases. In the modules that load
   checkpoints and run inference, `agent.py` now reads the option count from the sequence it built
@@ -29,9 +29,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   every agent with its checkpoint's repo and subfolder named, which keeps it on the classic
   encoder, and the ONNX scripts name theirs too. Through 0.5.2, `router.py`, `common.py`,
   `presets.py` and `confidence.py` stay byte-identical to 0.4.34, and `agent.py` changes only in
-  that dispatch; 0.5.2's other additions (`laya.Learner`, `laya.Escalator`) are not used here.
+  that dispatch. 0.5.7 leaves all five byte-identical to 0.5.2; it changes only language
+  detection (below), the vega and serving modules the server does not use, and drops 0.5.2's
+  `laya.Learner` and `laya.Escalator`, which the server never used.
   laya now depends on `vegaml`, which adds it and `cryptography` (about 12 MB) to the install.
-  `GET /v1/models` now reports a `release_date` of `2026-11-21`.
+  `GET /v1/models` now reports a `release_date` of `2026-11-29`.
 - The server turns off laya's new vega lane. Since 0.4.25, laya's `Router` defaults to
   `vega="auto"`, which is on whenever `vegaml` is installed, and laya now installs it. That lane
   routes any state past about 8192 estimated tokens to a separate vegaml model that is none of the
@@ -51,6 +53,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   English text stays on `english` only while at most one word carries such a letter, so "a great
   phở at the café", whose `phở` did not count before, moves from `english` to `multilingual`
   whichever default is set. With a single such word it still reaches `english`.
+- Routing for `jev-*` models recognizes more Spanish and Portuguese. laya 0.5.7 adds their
+  unaccented spellings and more everyday words to its stopword lists ("puedo", "estoy",
+  "todavia", "hola" in Spanish; "faco", "eles", "amanha" in Portuguese), for ticket pipelines
+  that strip accents. Short states such as "puedo cambiar mi contrasena?" or "eles nao
+  responderam ate amanha" used to be undecided and now go to `multilingual`; with the default
+  `LAYA_SERVER_DEFAULT_CHECKPOINT` of `english` they used to reach `english`. English text with a
+  stray Spanish phrase ("the deploy failed again desde ayer") still reaches `english`.
 - On CUDA, a `LAYA_CUDA_AMP` value laya cannot parse now fails the checkpoint load; laya used to
   ignore it and use the checkpoint's own precision. `fp32` and `float32` are newly accepted and
   turn autocast off.
