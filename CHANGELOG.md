@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Upgraded laya from 0.4.7 to 0.5.7, and raised the minimum from `laya>=0.4.1` to
+- Upgraded laya from 0.4.7 to 0.5.12, and raised the minimum from `laya>=0.4.1` to
   `laya>=0.4.25`, the first release with the `vega` argument the server now passes (below).
   Answers are unchanged: `presets.py` is identical across these releases. In the modules that load
   checkpoints and run inference, `agent.py` now reads the option count from the sequence it built
@@ -31,9 +31,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `presets.py` and `confidence.py` stay byte-identical to 0.4.34, and `agent.py` changes only in
   that dispatch. 0.5.7 leaves all five byte-identical to 0.5.2; it changes only language
   detection (below), the vega and serving modules the server does not use, and drops 0.5.2's
-  `laya.Learner` and `laya.Escalator`, which the server never used.
+  `laya.Learner` and `laya.Escalator`, which the server never used. 0.5.12 changes no answer,
+  default or routing decision the server relies on: `agent.py` reads checkpoint and calibration
+  JSON that starts with a UTF-8 BOM, keeps `warmup()` within `max_len`, and refuses `load()`
+  options it used to drop; `router.py` reports vega's repo for an explicit `model="vega"` and
+  stops retrying `Router.predict`/`predict_batch` on a `TypeError`, neither of which the server
+  calls; `lang.py` changes only comments.
   laya now depends on `vegaml`, which adds it and `cryptography` (about 12 MB) to the install.
-  `GET /v1/models` now reports a `release_date` of `2026-11-29`.
+  `GET /v1/models` now reports a `release_date` of `2026-12-02`.
 - The server turns off laya's new vega lane. Since 0.4.25, laya's `Router` defaults to
   `vega="auto"`, which is on whenever `vegaml` is installed, and laya now installs it. That lane
   routes any state past about 8192 estimated tokens to a separate vegaml model that is none of the

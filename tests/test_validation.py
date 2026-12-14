@@ -16,41 +16,41 @@ class TestLayaCrashModes:
     one itself with a ValueError, at the agent.py lines cited."""
 
     def test_missing_type_rejected(self):
-        # agent.py:1111-1113
+        # agent.py:1126-1128
         assert "type" in expect_rejected({"q": {"instructions": "Is it urgent?"}})
 
     def test_unknown_type_rejected(self):
-        # agent.py:1111-1113
+        # agent.py:1126-1128
         msg = expect_rejected({"q": {"type": "bool", "instructions": "Urgent?"}})
         assert "bool" in msg
 
     def test_missing_instructions_rejected(self):
-        # agent.py:1114-1115
+        # agent.py:1129-1130
         assert "instructions" in expect_rejected({"q": {"type": "noul"}})
 
     def test_choice_with_null_criteria_rejected(self):
-        # agent.py:1128-1130
+        # agent.py:1143-1145
         msg = expect_rejected(
             {"q": {"type": "choice", "instructions": "Which?", "criteria": None}}
         )
         assert "criteria" in msg
 
     def test_choice_with_empty_criteria_rejected(self):
-        # agent.py:1131-1132
+        # agent.py:1146-1147
         msg = expect_rejected(
             {"q": {"type": "choice", "instructions": "Which?", "criteria": {}}}
         )
         assert "criteria" in msg
 
     def test_score_with_empty_criteria_rejected(self):
-        # agent.py:1192-1193
+        # agent.py:1207-1208
         msg = expect_rejected(
             {"q": {"type": "score", "instructions": "How bad?", "criteria": []}}
         )
         assert "criteria" in msg
 
     def test_noul_with_list_criteria_rejected(self):
-        # agent.py:1197-1199
+        # agent.py:1212-1214
         msg = expect_rejected(
             {
                 "q": {
@@ -160,7 +160,7 @@ class TestValidRequests:
         )
 
     def test_choice_with_list_criteria_is_valid(self):
-        """Coerced to {c: None} at agent.py:1239-1240."""
+        """Coerced to {c: None} at agent.py:1254-1255."""
         validate_questions(
             {"q": {"type": "choice", "instructions": "Which?", "criteria": ["a", "b"]}}
         )
@@ -176,7 +176,7 @@ class TestValidRequests:
         )
 
     def test_noul_criteria_keys_are_case_insensitive(self):
-        """laya lowercases them (agent.py:1241-1243)."""
+        """laya lowercases them (agent.py:1256-1258)."""
         validate_questions(
             {
                 "q": {
