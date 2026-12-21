@@ -1,7 +1,7 @@
 """Owns the Laya Router and decides how requests share it.
 
 Laya 0.3.4 had no locking at all, and this module existed to make it safe.
-Laya 0.4 locks the Router's lifecycle itself (router.py:814-828, 1029-1153) and
+Laya 0.4 locks the Router's lifecycle itself (router.py:842-856, 1094-1218) and
 makes inference on one Agent re-entrant (agent.py:167-212; common.py:42-92),
 so what remains here is policy rather than protection:
 
@@ -77,7 +77,7 @@ class Engine:
 
         # Sized for every checkpoint, not just the preloaded ones: routing can
         # reach any of them, and a tight max_loaded would evict a resident
-        # checkpoint to make room (router.py:1127-1153), rebuilding it from
+        # checkpoint to make room (router.py:1192-1218), rebuilding it from
         # scratch on its next request.
         router = laya.Router(
             device=settings.device,
@@ -88,11 +88,15 @@ class Engine:
             default=settings.default_checkpoint,
             # Off, never laya's own: since 0.4.25 its default "auto" turns on
             # a vega lane whenever vegaml is installed, which laya now
-            # depends on. That lane sends a state past ~8192 estimated tokens
-            # to a separate vegaml model (router.py:1410-1421) that is none
-            # of the checkpoints served here: `load` would download it on
-            # the event loop and evict a resident checkpoint, where the same
-            # request should be a 422 from `validate_budget`.
+            # depends on. That lane sends a state past ~8192 estimated tokens,
+            # and since 0.6.0 a question worded exactly like one laya ships a
+            # fitted head for in its tool-calling, model-routing or
+            # ai-ops-triage workflows, to a separate vegaml model
+            # (router.py:1485-1497) that is none of the checkpoints served
+            # here: `load` would download it on the event loop and evict a
+            # resident checkpoint, where a long state should be a 422 from
+            # `validate_budget`. With no lane, 0.6.0's `vega_default` and its
+            # LAYA_VEGA_DEFAULT variable have nothing to act on.
             vega=False,
         )
         router.preload(list(settings.preload))
@@ -103,12 +107,12 @@ class Engine:
 
         The device is read from a loaded agent rather than from settings,
         because Laya downgrades an unavailable cuda/mps to cpu with only a
-        RuntimeWarning on stderr (agent.py:755-781). Reporting the configured
+        RuntimeWarning on stderr (agent.py:728-754). Reporting the configured
         value would hide that.
         """
         # Sorted, and read without Router.load(): load() calls _touch(), which
-        # reorders the very list `loaded` reports (router.py:1121-1125,
-        # 1270-1273), so a probe would change what the next probe sees. Reading
+        # reorders the very list `loaded` reports (router.py:1186-1190,
+        # 1342-1345), so a probe would change what the next probe sees. Reading
         # the agent store directly is observation without mutation; Laya
         # offers no public accessor for it.
         loaded = sorted(self._router.loaded)
@@ -117,7 +121,7 @@ class Engine:
         # Per checkpoint: Agent.device is per agent, so one checkpoint can be
         # on cpu while another is still on cuda. An OOM fallback during a
         # request is now scoped to it and restored afterwards
-        # (agent.py:1397-1445); only a failed restore sticks (agent.py:1099-1104).
+        # (agent.py:1370-1418); only a failed restore sticks (agent.py:1072-1077).
         # Reporting a single agent's device would hide exactly the downgrade
         # this is here to show.
         devices = {
@@ -160,7 +164,7 @@ class Engine:
         # what the model is shown (see validation.JEV_QUESTION_FIELDS).
         questions = jev_questions(questions)
 
-        # Routing is pure and loads nothing (router.py:1318-1486), so it happens
+        # Routing is pure and loads nothing (router.py:1390-1568), so it happens
         # outside the lock: that is what lets different checkpoints run at once.
         # Offloaded because language detection now reads every leaf of a
         # structured state (lang.py:1024-1099) where 0.3.4 stopped at 4000 chars.
@@ -186,8 +190,8 @@ class Engine:
                     raw = await self._run_inference(agent, state, questions)
                 except (ValueError, KeyError, AttributeError, TypeError) as exc:
                     # Laya has no exception types of its own: input it refuses
-                    # arrives as ValueError or TypeError (agent.py:1109-1248,
-                    # 1607-1619), and validation should have caught it first.
+                    # arrives as ValueError or TypeError (agent.py:1082-1221,
+                    # 1580-1592), and validation should have caught it first.
                     # This is the backstop for whatever it has not learned
                     # about yet. The request caused it, so report 422 rather
                     # than letting a caller trigger a 500. RuntimeError is left

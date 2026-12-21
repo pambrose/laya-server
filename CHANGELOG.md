@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Upgraded laya from 0.4.7 to 0.5.12, and raised the minimum from `laya>=0.4.1` to
+- Upgraded laya from 0.4.7 to 0.6.0, and raised the minimum from `laya>=0.4.1` to
   `laya>=0.4.25`, the first release with the `vega` argument the server now passes (below).
   Answers are unchanged: `presets.py` is identical across these releases. In the modules that load
   checkpoints and run inference, `agent.py` now reads the option count from the sequence it built
@@ -36,16 +36,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   JSON that starts with a UTF-8 BOM, keeps `warmup()` within `max_len`, and refuses `load()`
   options it used to drop; `router.py` reports vega's repo for an explicit `model="vega"` and
   stops retrying `Router.predict`/`predict_batch` on a `TypeError`, neither of which the server
-  calls; `lang.py` changes only comments.
+  calls; `lang.py` changes only comments. 0.6.0 reverses 0.5.0: `laya.Agent()` and
+  `laya.load()` with no checkpoint named load the English encoder again. `common.py`,
+  `presets.py`, `confidence.py` and `lang.py` stay byte-identical to 0.5.12, and `agent.py`
+  changes only in that dispatch. Its `router.py` changes only the vega lane, which the server
+  turns off (below).
   laya now depends on `vegaml`, which adds it and `cryptography` (about 12 MB) to the install.
-  `GET /v1/models` now reports a `release_date` of `2026-12-02`.
+  `GET /v1/models` now reports a `release_date` of `2026-12-09`.
 - The server turns off laya's new vega lane. Since 0.4.25, laya's `Router` defaults to
   `vega="auto"`, which is on whenever `vegaml` is installed, and laya now installs it. That lane
   routes any state past about 8192 estimated tokens to a separate vegaml model that is none of the
   checkpoints this server serves. Inherited, a long state that has always been a 422 ("state
   exceeds model budget") would instead have been routed to `vega`, and loading it downloads that
   model in the middle of the request and evicts a resident checkpoint. The server now builds its
-  `Router` with `vega=False`, so routing and the 422 behave as they did on 0.4.21.
+  `Router` with `vega=False`, so routing and the 422 behave as they did on 0.4.21. laya 0.6.0
+  widens the lane: questions worded like the fitted heads it ships for its tool-calling,
+  model-routing and ai-ops-triage workflows go to `vega`, and a new `vega_default` (also read from
+  a `LAYA_VEGA_DEFAULT` environment variable) can send all text there. With the lane off, neither
+  applies, and setting `LAYA_VEGA_DEFAULT` on the server changes no routing.
 - Routing for `jev-*` models recognizes more English. laya 0.4.14 grew its English word list from
   34 to 116 words ("how", "could", "they", "never", ...), so short English states it used to call
   undecided are now identified as English. With the default `LAYA_SERVER_DEFAULT_CHECKPOINT` of
