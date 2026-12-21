@@ -642,7 +642,7 @@ wheels = [
 
 [[package]]
 name = "laya"
-version = "0.5.12"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -653,9 +653,9 @@ dependencies = [
     { name = "transformers" },
     { name = "vegaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/4f/928ebec65f5b7c04be7d95b50e715b047f34c10390fe881a4b563d6400af/laya-0.5.12.tar.gz", hash = "sha256:f13c750f25ae83a97cc8cc3e44abd430cbaa3e51da8ced06ac6b04b655ce25d8", size = 1511800, upload-time = "2026-12-02T19:40:37.559Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f7/70/7aaa894e7b5144eb3943f4f80e9104be39f911b65dd2ce96b9615bfef1e2/laya-0.6.0.tar.gz", hash = "sha256:e2f57f066cb044e9ecaa48d0be610571d3b58b55143273ed1a39152790e6d825", size = 2948876, upload-time = "2026-12-09T20:50:23.799Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/a4/b2215883f1be995a520ab0b92e464fd6dce994e995de025090fa8d33dc2a/laya-0.5.12-py3-none-any.whl", hash = "sha256:546c1db9e43e208ee3813127e4d3644867e857fa85464c6d1840a8b628d02b04", size = 514596, upload-time = "2026-12-02T19:40:35.194Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/62/b0e617e79a6caad7169feb7fcace28f14840adb52ebf8cfa3487427f26ad/laya-0.6.0-py3-none-any.whl", hash = "sha256:0ecfd1cd273f2bb7945d806f8a66c48623ca68270d433b07f0677b83697d480c", size = 1936814, upload-time = "2026-12-09T20:50:22.154Z" },
 ]
 
 [[package]]
@@ -2011,7 +2011,7 @@ wheels = [
 
 [[package]]
 name = "vegaml"
-version = "0.20.2"
+version = "0.20.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -2021,9 +2021,9 @@ dependencies = [
     { name = "torch" },
     { name = "transformers" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6f/47/3845612592286545da43db81bfb80039792a2945c4cf2e69c5ba6f8863e5/vegaml-0.20.2.tar.gz", hash = "sha256:d87f7dd9bab25cfa72270a1d874c44828a20f08c97a8d0a04cdea552815de155", size = 242996, upload-time = "2026-11-29T08:35:39.355Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/e3/d4f7ee6d571f05975a2b7c58072e4c8271edc3b9ad2d520dfbd9dfa24662/vegaml-0.20.8.tar.gz", hash = "sha256:896989685d295548c0b93242311ecf66a689ed0ea94529495f37cfd5789a6ba8", size = 243009, upload-time = "2026-12-02T19:49:32.759Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/45/2b4238dcccdfe22081a4574ccf103b65623aefd27abfcb10be5f143f5799/vegaml-0.20.2-py3-none-any.whl", hash = "sha256:2b028048b2e70e668098cda32492beac3146057a4bc16f0aa474f4123edf7164", size = 154168, upload-time = "2026-11-29T08:35:37.966Z" },
+    { url = "https://files.pythonhosted.org/packages/23/75/3098877115caebe0ac8ab3bc765c8161b85f0f2a3a4e7813361d0d92b995/vegaml-0.20.8-py3-none-any.whl", hash = "sha256:05a7a04886a4aaf98955091fe0e005cfa506ba74f37596a5704045f2f2ab3c30", size = 153992, upload-time = "2026-12-02T19:49:31.447Z" },
 ]
 
 [[package]]
