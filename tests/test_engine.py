@@ -156,7 +156,7 @@ class TestBackpressure:
 
 class TestRouterConstruction:
     def test_max_loaded_covers_all_checkpoints_with_subset_preload(self, monkeypatch):
-        """Laya evicts LRU when max_loaded is tight (router.py:1127-1153), and an
+        """Laya evicts LRU when max_loaded is tight (router.py:1192-1218), and an
         evicted checkpoint is rebuilt from scratch on its next request. Routing
         can reach any checkpoint regardless of what was preloaded, so the cache
         must be sized for all of them, not just the preloaded subset."""
@@ -344,7 +344,7 @@ class TestWhatReachesLaya:
 class TestStateSerializedOnce:
     """Issue 8: the state was JSON-serialized in validation and again by laya,
     once per question. laya 0.4 serializes it once per call itself
-    (agent.py:1291-1295), so the server's pre-serialization was removed."""
+    (agent.py:1264-1268), so the server's pre-serialization was removed."""
 
     def test_inference_receives_the_state_as_sent(self):
         agent = FakeInferenceAgent()
