@@ -150,7 +150,12 @@ class Engine:
     async def _run_inference(
         self, agent: Any, state: Any, questions: Mapping[str, Any]
     ) -> dict[str, Any]:
-        return await run_in_threadpool(agent.system_one, state, questions)
+        # laya ships no types, so `agent` is Any and so is what it returns. The
+        # annotation is where that becomes the dict this signature promises.
+        raw: dict[str, Any] = await run_in_threadpool(
+            agent.system_one, state, questions
+        )
+        return raw
 
     async def predict(
         self,
